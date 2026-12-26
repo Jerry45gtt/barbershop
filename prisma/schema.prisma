@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  BARBER
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum ScheduleExceptionType {
+  DAY_OFF
+  VACATION
+  SICK_LEAVE
+  CUSTOM_HOURS
+  EXTRA_BREAK
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String?
+  role         Role
+  barber       Barber?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+}
+
+model Barber {
+  id           String              @id @default(cuid())
+  name         String
+  slug         String              @unique
+  description  String              @default("")
+  photoUrl     String?
+  sortOrder    Int                 @default(0)
+  active       Boolean             @default(true)
+  telegramId   String?             @unique
+  timezone     String              @default("Asia/Tashkent")
+  userId       String?             @unique
+  user         User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  photos       BarberPhoto[]
+  services     BarberService[]
+  schedules    WeeklySchedule[]
+  exceptions   ScheduleException[]
+  appointments Appointment[]
+  reviews      Review[]
+  clientNotes  ClientNote[]
+}
+
+model BarberPhoto {
+  id        String @id @default(cuid())
+  barberId  String
+  barber    Barber @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  url       String
+  sortOrder Int    @default(0)
+}
+
+model Service {
+  id              String          @id @default(cuid())
+  name            String
+  category        String
+  durationMinutes Int
+  priceMinor      Int
+  currency        String          @default("UZS")
+  active          Boolean         @default(true)
+  barbers         BarberService[]
+  appointments    Appointment[]
+}
+
+model BarberService {
+  barberId  String
+  serviceId String
+  barber    Barber  @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([barberId, serviceId])
+}
+
+// Minutes from local midnight; weekday uses ISO numbering (Monday = 1).
+model WeeklySchedule {
+  id          String  @id @default(cuid())
+  barberId    String
+  barber      Barber  @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  weekday     Int
+  isWorking   Boolean @default(true)
+  startMinute Int?
+  endMinute   Int?
+  breakStart  Int?
+  breakEnd    Int?
+
+  @@unique([barberId, weekday])
+}
+
+model ScheduleException {
+  id          String                @id @default(cuid())
+  barberId    String
+  barber      Barber                @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  date        DateTime              @db.Date
+  type        ScheduleExceptionType
+  startMinute Int?
+  endMinute   Int?
+  note        String?
+
+  @@index([barberId, date])
+}
+
+model Client {
+  id           String        @id @default(cuid())
+  name         String
+  phone        String?
+  telegramId   String?       @unique
+  appointments Appointment[]
+  notes        ClientNote[]
+}
+
+model ClientNote {
+  id        String   @id @default(cuid())
+  barberId  String
+  clientId  String
+  text      String
+  barber    Barber   @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([barberId, clientId])
+}
+
+model Appointment {
+  id         String            @id @default(cuid())
+  barberId   String            @map("barber_id")
+  clientId   String
+  serviceId  String
+  barber     Barber            @relation(fields: [barberId], references: [id])
+  client     Client            @relation(fields: [clientId], references: [id])
+  service    Service           @relation(fields: [serviceId], references: [id])
+  startsAt   DateTime          @map("starts_at") @db.Timestamptz(3)
+  endsAt     DateTime          @map("ends_at") @db.Timestamptz(3)
+  status     AppointmentStatus @default(PENDING)
+  priceMinor Int
+  currency   String
+  createdAt  DateTime          @default(now()) @db.Timestamptz(3)
+  review     Review?
+
+  @@index([barberId, startsAt])
+}
+
+model Review {
+  id            String       @id @default(cuid())
+  barberId      String
+  barber        Barber       @relation(fields: [barberId], references: [id])
+  appointmentId String?      @unique
+  appointment   Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  authorName    String
+  rating        Int
+  text          String
+  published     Boolean      @default(false)
+  adminReply    String?
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+}
