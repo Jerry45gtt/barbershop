@@ -8,6 +8,8 @@ const services = [
 const barbers = [
   { name: "Алексей", role: "БАРБЕР", specialty: "Классические формы и точная работа с деталями.", photo: "barber-photo-alexey", number: "01" },
   { name: "Тимур", role: "БАРБЕР", specialty: "Современные стрижки и оформление бороды.", photo: "barber-photo-timur", number: "02" },
+  { name: "Даниил", role: "БАРБЕР", specialty: "Текстурные стрижки и аккуратный фейд.", photo: "barber-photo-daniil", number: "03" },
+  { name: "Марк", role: "БАРБЕР", specialty: "Индивидуальный стиль и внимание к каждой детали.", photo: "barber-photo-mark", number: "04" },
 ];
 
 export default function Home() {
@@ -38,5 +40,6 @@ export default function Home() {
     <footer className="footer" id="contacts"><div className="wrap"><div className="section-label light"><span>04 / КОНТАКТЫ</span><span>БУДЕМ РАДЫ ВСТРЕТИТЬСЯ</span></div><div className="footer-main"><div><p className="eyebrow">ПРИХОДИ, КОГДА БУДЕШЬ ГОТОВ</p><h2>До встречи<br/><em>в кресле.</em></h2><p className="footer-desc">Адрес и контакты появятся здесь после настройки салона.</p></div><div className="footer-circle">ЗАПИСЬ<br/>СКОРО <span>✳</span></div></div><div className="footer-bottom"><a className="logo footer-logo" href="#top">brava<span>✳</span></a><span>МЕСТО ДЛЯ СВОИХ<br/>СДЕЛАНО С ХАРАКТЕРОМ</span><a href="#top">НАВЕРХ ↑</a><span>© BRAVA 2026</span></div></div></footer>
   </main>;
 }
+
 
 
