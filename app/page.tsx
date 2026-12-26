@@ -5,6 +5,11 @@ const services = [
   { number: "04", name: "Стрижка машинкой", detail: "Коротко и по делу", price: "от 1 200 ₽" },
 ];
 
+const barbers = [
+  { name: "Алексей", role: "БАРБЕР", specialty: "Классические формы и точная работа с деталями.", photo: "barber-photo-alexey", number: "01" },
+  { name: "Тимур", role: "БАРБЕР", specialty: "Современные стрижки и оформление бороды.", photo: "barber-photo-timur", number: "02" },
+];
+
 export default function Home() {
   return <main>
     <div className="notice">ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ <span>✳</span> ДАННЫЕ И ЦЕНЫ ПРИВЕДЕНЫ ДЛЯ ПРИМЕРА</div>
@@ -26,11 +31,12 @@ export default function Home() {
 
     <section className="services section" id="services"><div className="wrap"><div className="section-label light"><span>02 / УСЛУГИ</span><span>ВСЁ, ЧТО НУЖНО. НИЧЕГО ЛИШНЕГО.</span></div><div className="services-heading"><div><p className="eyebrow">ВРЕМЯ ДЛЯ СЕБЯ</p><h2>По делу.<br/><em>И с душой.</em></h2></div><p>Выбирай то, что нужно сегодня.<br/>Об остальном позаботимся мы.</p></div><div className="service-list">{services.map((service) => <div className="service-row" key={service.number}><span className="service-num">{service.number}</span><div><h3>{service.name}</h3><p>{service.detail}</p></div><span className="price">{service.price}</span><span className="row-arrow">↗</span></div>)}</div><p className="disclaimer">УСЛУГИ И ЦЕНЫ ПРИВЕДЕНЫ ДЛЯ ПРИМЕРА</p></div></section>
 
-    <section className="team section wrap" id="team"><div className="section-label"><span>03 / КОМАНДА</span><span>ЛЮДИ, КОТОРЫЕ ЛЮБЯТ СВОЁ ДЕЛО</span></div><div className="team-intro"><h2>Хорошие руки.<br/><em>Свои люди.</em></h2><p>Можно молчать. Можно рассказывать истории. Главное — быть собой.</p></div><div className="team-grid"><div className="team-image team-one"><span>01 / КОМАНДА BRAVA</span></div><div className="team-card"><span className="spark">✳</span><p>Мы верим, что дело не только в стрижке. Дело в том, как ты себя чувствуешь, когда уходишь.</p><span className="team-sign">С УВАЖЕНИЕМ К ВАШЕМУ СТИЛЮ<br/>КОМАНДА BRAVA</span></div></div><p className="disclaimer dark">ФОТОГРАФИИ И КОМАНДА ПРЕДСТАВЛЕНЫ ДЛЯ ПРИМЕРА</p></section>
+    <section className="team section wrap" id="team"><div className="section-label"><span>03 / КОМАНДА</span><span>ЛЮДИ, КОТОРЫЕ ЛЮБЯТ СВОЁ ДЕЛО</span></div><div className="team-intro"><h2>Хорошие руки.<br/><em>Свои люди.</em></h2><p>Можно молчать. Можно рассказывать истории. Главное — быть собой.</p></div><div className="barber-grid">{barbers.map((barber) => <article className="barber-card" key={barber.number}><div className={`barber-photo ${barber.photo}`} role="img" aria-label={`Демонстрационное фото мастера ${barber.name}`}><span className="barber-number">{barber.number} / КОМАНДА BRAVA</span><span className="barber-star" aria-hidden="true">✳</span></div><div className="barber-info"><div className="barber-meta"><span>{barber.role}</span><span>BRAVA / {barber.number}</span></div><h3>{barber.name}</h3><p>{barber.specialty}</p></div></article>)}</div><p className="disclaimer dark">ФОТОГРАФИИ И КОМАНДА ПРЕДСТАВЛЕНЫ ДЛЯ ПРИМЕРА</p></section>
 
     <section className="quote"><div className="wrap quote-inner"><span className="quote-mark">“</span><blockquote>Пришёл за стрижкой.<br/><em>Нашёл своё место.</em></blockquote><p>ОТЗЫВ ДЛЯ ПРИМЕРА <span>✳</span> BRAVA COMMUNITY</p></div></section>
 
     <footer className="footer" id="contacts"><div className="wrap"><div className="section-label light"><span>04 / КОНТАКТЫ</span><span>БУДЕМ РАДЫ ВСТРЕТИТЬСЯ</span></div><div className="footer-main"><div><p className="eyebrow">ПРИХОДИ, КОГДА БУДЕШЬ ГОТОВ</p><h2>До встречи<br/><em>в кресле.</em></h2><p className="footer-desc">Адрес и контакты появятся здесь после настройки салона.</p></div><div className="footer-circle">ЗАПИСЬ<br/>СКОРО <span>✳</span></div></div><div className="footer-bottom"><a className="logo footer-logo" href="#top">brava<span>✳</span></a><span>МЕСТО ДЛЯ СВОИХ<br/>СДЕЛАНО С ХАРАКТЕРОМ</span><a href="#top">НАВЕРХ ↑</a><span>© BRAVA 2026</span></div></div></footer>
   </main>;
 }
+
 
