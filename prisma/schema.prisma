@@ -30,12 +30,13 @@ enum ScheduleExceptionType {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String    @id @default(cuid())
+  email        String    @unique
   passwordHash String?
   role         Role
+  sessions     Session[]
   barber       Barber?
-  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
 }
 
 model Barber {
@@ -168,4 +169,22 @@ model Review {
   published     Boolean      @default(false)
   adminReply    String?
   createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model LoginAttempt {
+  key             String   @id
+  count           Int
+  windowStartedAt DateTime @db.Timestamptz(3)
 }

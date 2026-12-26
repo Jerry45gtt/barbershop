@@ -26,7 +26,7 @@ async function main() {
   const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.SEED_ADMIN_PASSWORD;
   if (email || password) {
-    if (!email || !password || password.length < 12) throw new Error("Укажите SEED_ADMIN_EMAIL и SEED_ADMIN_PASSWORD длиной не менее 12 символов.");
+    if (!email || !password || password.length < 12 || Buffer.byteLength(password, "utf8") > 72) throw new Error("Укажите SEED_ADMIN_EMAIL и SEED_ADMIN_PASSWORD длиной не менее 12 символов и не более 72 байт UTF-8.");
     await prisma.user.upsert({ where: { email }, update: {}, create: { email, passwordHash: await hash(password, 12), role: Role.ADMIN } });
     console.log("Начальный администратор создан или уже существует.");
   } else {
@@ -35,3 +35,4 @@ async function main() {
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; }).finally(async () => { await prisma.$disconnect(); });
+
