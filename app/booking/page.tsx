@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
+import { BookingForm } from "../../components/booking-form";
 
-export default function BookingPage() {
-  return <PageShell><section className="sub-page wrap"><div className="section-label"><span>ЗАПИСЬ / BRAVA</span><span>СКОРО ЗДЕСЬ МОЖНО БУДЕТ ЗАПИСАТЬСЯ</span></div><div className="booking-placeholder"><div><p className="eyebrow">ВРЕМЯ ДЛЯ СЕБЯ</p><h1>Скоро<br/><em>увидимся.</em></h1><p>Онлайн-запись ещё готовится. Здесь можно будет выбрать услугу, мастера и удобное время после подключения расписания.</p><Link className="page-cta" href="/barbers">ПОСМОТРЕТЬ МАСТЕРОВ <span>↗</span></Link></div><div className="booking-symbol" aria-hidden="true">✳</div></div></section></PageShell>;
+export default async function BookingPage({ searchParams }: { searchParams: Promise<{ barber?: string }> }) {
+  const { barber } = await searchParams;
+  return <PageShell><section className="sub-page wrap"><div className="section-label"><span>ЗАПИСЬ / BRAVA</span><span>НАЙДИТЕ ВРЕМЯ ДЛЯ СЕБЯ</span></div><div className="booking-intro"><p className="eyebrow">ВАШ ВИЗИТ НАЧИНАЕТСЯ ЗДЕСЬ</p><h1>Всё просто.<br/><em>Выбирайте своё.</em></h1><p>Выберите услугу, мастера и удобное время. Подтверждение записи пока готовится.</p></div><BookingForm preferredBarber={typeof barber === "string" ? barber : undefined} /></section></PageShell>;
 }
-
