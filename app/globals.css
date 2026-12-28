@@ -32,3 +32,79 @@
 @media(max-width:600px){.admin-services-heading{padding:60px 0 40px}.admin-service-item summary{grid-template-columns:1fr auto;gap:10px}.admin-service-item summary strong{grid-column:1;grid-row:2}.admin-service-item summary span:last-child{grid-column:2;grid-row:1 / 3}.admin-form-grid{grid-template-columns:1fr}}
 .admin-form-grid select,.admin-form-grid textarea{display:block;width:100%;margin-top:8px;padding:13px;font:inherit;font-size:14px;background:transparent;border:1px solid #a6a89b;color:inherit}.admin-form-grid select:focus-visible,.admin-form-grid textarea:focus-visible{outline:2px solid #729a2b;outline-offset:3px}.admin-description{grid-column:1 / -1}.admin-form-grid textarea{resize:vertical}.admin-field-help+.admin-active{margin-top:22px}
 @media(max-width:600px){.admin-description{grid-column:auto}}
+.appointment-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-bottom: 24px;
+}
+.appointment-table-scroll { overflow-x: auto; }
+.appointment-table { width: 100%; min-width: 44rem; border-collapse: collapse; text-align: left; }
+.appointment-table caption { text-align: left; padding: 0 0 12px; font-weight: 700; }
+.appointment-table th, .appointment-table td { border-bottom: 1px solid #a6a89b; padding: 12px; vertical-align: top; }
+.appointment-table th { font-size: .85rem; }
+.appointment-table td { line-height: 1.5; }
+.appointment-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.appointment-actions button {
+  padding: 6px 8px;
+  border: 1px solid #8e9084;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.appointment-actions button:hover { background: #d5e8b2; }
+.appointment-actions button:focus-visible, .appointment-table-scroll:focus-visible {
+  outline: 2px solid #729a2b;
+  outline-offset: -2px;
+}
+.booking-form, .booking-contact fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.booking-contact { margin-top: 18px; }
+.booking-contact legend { font-weight: 800; font-size: .9rem; }
+.booking-contact label { display: block; margin-top: 14px; font-size: .85rem; }
+.booking-contact input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px;
+  border: 1px solid #8e9084;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+.booking-contact input:focus-visible, .booking-summary button:focus-visible { outline: 2px solid #6f902a; outline-offset: 3px; }
+.booking-summary button:enabled { background: var(--ink); color: white; cursor: pointer; }
+.booking-summary button:disabled, .booking-form :disabled { cursor: default; }
+.barber-calendar-heading { font-size: clamp(24px, 4vw, 42px); letter-spacing: -.045em; }
+.barber-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 18px; }
+.barber-calendar-weekday { padding: 6px 2px; text-align: center; font-size: .78rem; }
+.barber-calendar-day {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 56px;
+  padding: 6px;
+  background: #deded2;
+}
+.barber-calendar-day span { font-size: .75rem; }
+.barber-calendar-day:hover, .barber-calendar-day[aria-current="date"] { background: var(--acid); }
+.barber-agenda { padding: 22px 0; border-top: 1px solid #a6a89b; }
+.barber-agenda-hours { margin: 10px 0; font-weight: 700; }
+.barber-agenda-breaks, .barber-visit-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.barber-agenda-breaks { font-size: .85rem; }
+.barber-visit-list li {
+  display: grid;
+  grid-template-columns: minmax(7rem, .6fr) minmax(8rem, 1.5fr) minmax(7rem, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #a6a89b;
+}
+@media (max-width: 560px) {
+  .barber-visit-list li { grid-template-columns: 1fr 1fr; }
+  .barber-visit-list li > :last-child { grid-column: 2; }
+}
+.barber-client-link { text-decoration: underline; text-underline-offset: 3px; }
+.barber-visit-actions { margin-top: 8px; }
+.barber-photo img, .portfolio-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portfolio-image { overflow: hidden; }

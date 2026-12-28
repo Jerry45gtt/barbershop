@@ -3,6 +3,33 @@ import { hash } from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+async function seedDemoBarber() {
+  const email = process.env.SEED_BARBER_EMAIL?.trim().toLowerCase();
+  const password = process.env.SEED_BARBER_PASSWORD;
+  if (!email && !password) return;
+  if (!email || !password || password.length < 12 || Buffer.byteLength(password, "utf8") > 72) {
+    throw new Error("Укажите SEED_BARBER_EMAIL и SEED_BARBER_PASSWORD длиной не менее 12 символов и не более 72 байт UTF-8.");
+  }
+
+  const barberId = "demo-barber-1";
+  const passwordHash = await hash(password, 12);
+  await prisma.$transaction(async (tx) => {
+    const user = await tx.user.upsert({
+      where: { email }, update: {}, create: { email, passwordHash, role: Role.BARBER },
+      select: { id: true, role: true, passwordHash: true, barber: { select: { id: true } } },
+    });
+    if (user.role !== Role.BARBER || !user.passwordHash || (user.barber && user.barber.id !== barberId)) {
+      throw new Error("Демоаккаунт мастера уже используется в другом профиле.");
+    }
+    const linked = await tx.barber.updateMany({
+      where: { id: barberId, OR: [{ userId: null }, { userId: user.id }] },
+      data: { userId: user.id },
+    });
+    if (linked.count !== 1) throw new Error("У демомастера уже есть другой аккаунт.");
+  });
+  console.log("Демоаккаунт мастера привязан к профилю.");
+}
+
 async function main() {
   const services = [
     { id: "demo-haircut", name: "Мужская стрижка", category: "Стрижки", durationMinutes: 60, priceMinor: 200000, currency: "UZS" },
@@ -32,6 +59,7 @@ async function main() {
   } else {
     console.log("Администратор не создан: задайте SEED_ADMIN_EMAIL и SEED_ADMIN_PASSWORD.");
   }
+  await seedDemoBarber();
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; }).finally(async () => { await prisma.$disconnect(); });
